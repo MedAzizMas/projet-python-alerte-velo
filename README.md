@@ -19,7 +19,7 @@ uv sync
 uv run velib-alert snapshot            # prend un relevé -> data/snapshots/snapshot_AAAAMMJJ_HHMMSS.parquet
 uv run velib-alert alert               # compare les deux derniers relevés
 uv run velib-alert alert A.parquet B.parquet   # compare deux relevés précis
-uv run velib-alert watch --interval 300        # relevé toutes les 5 min + alertes en continu
+uv run velib-alert watch                      # relevé chaque minute + alertes en continu
 ```
 
 Astuce démo : lancer `watch` à une heure de pointe (8h–9h ou 18h–19h) pour voir des alertes.
@@ -28,7 +28,7 @@ Astuce démo : lancer `watch` à une heure de pointe (8h–9h ou 18h–19h) pour
 
 ```bash
 docker build -t velib-alert .
-docker run --rm -v ./data:/app/data -v ./logs:/app/logs velib-alert watch --interval 300
+docker run --rm -v ./data:/app/data -v ./logs:/app/logs velib-alert watch
 ```
 
 ## Fonctionnement

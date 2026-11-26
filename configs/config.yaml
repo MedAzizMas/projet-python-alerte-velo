@@ -16,4 +16,5 @@ cleaning:
   capacity_tolerance: 2
 
 watch:
-  interval_s: 300
+  # l'API publie de nouvelles données environ toutes les 60 s (mesuré avec scripts/mesure_frequence.py)
+  interval_s: 60

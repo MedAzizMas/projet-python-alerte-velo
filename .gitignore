@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 data/snapshots/*
 !data/snapshots/.gitkeep
+data/historique/
+data/analyse/
 logs/*
 !logs/.gitkeep
 .env
