@@ -12,9 +12,19 @@ paths:
 cleaning:
   # une station dont la dernière remontée date de plus de N minutes est jugée non fiable
   max_age_minutes: 120
-  # tolérance sur vélos + places <= capacité (l'API est parfois légèrement incohérente)
+  # tolérance sur vélos + places <= capacité : au-delà, la station est signalée dans les logs
+  # mais conservée (des stations en débordement, ex. BNF 57 vélos pour 42 bornes, sont bien pleines)
   capacity_tolerance: 2
 
+alerts:
+  # bonus « presque vide » : la station passe de plus de N vélos à 1..N vélos
+  almost_empty_bikes: 2
+  # alerte IA préventive : risque (modèle scripts/train_risk.py) d'être presque vide dans 30 min.
+  # À 30 % : ~38 % des ruptures trouvées, justes ~36 % du temps (test 20-26/10) ; le modèle dépasse rarement 50 %
+  risk_threshold: 0.3
+
 watch:
-  # l'API publie de nouvelles données environ toutes les 60 s (mesuré avec scripts/mesure_frequence.py)
-  interval_s: 60
+  # 5 min : l'API publie toutes les ~60 s, mais à 1 min 88 % des lignes sont des doublons ;
+  # à 5 min on voit encore ~88 % des passages à 0 vélo, à 10 min seulement ~66 %
+  # (étude : scripts/analyse_changements.py sur relevés en direct + 7 jours d'historique)
+  interval_s: 300

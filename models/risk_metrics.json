@@ -1,0 +1,131 @@
+{
+  "entraine_le": "2026-11-26T16:30:48",
+  "question": "la station aura-t-elle <= 2 vélos dans 30 min ? (stations > 2 vélos)",
+  "source": "https://github.com/tibzsecondaire/velib-data (ODbL 1.0)",
+  "modele": "XGBoost 3.4.1 binary:logistic, 169 arbres, entraîné sur cuda",
+  "evaluation": {
+    "entrainement": "06-19/10/2026",
+    "test": "20-26/10/2026",
+    "cas_test": 1113839,
+    "taux_bascule": 0.0417
+  },
+  "precision_top_50": {
+    "modele": 0.313,
+    "regle_simple": 0.276
+  },
+  "a_nombre_d_alertes_egal": {
+    "regle_<=_3_velos": {
+      "alertes": 82711,
+      "regle": {
+        "rappel": 0.506,
+        "precision": 0.285
+      },
+      "modele": {
+        "rappel": 0.556,
+        "precision": 0.313
+      }
+    },
+    "regle_<=_4_velos": {
+      "alertes": 156568,
+      "regle": {
+        "rappel": 0.714,
+        "precision": 0.212
+      },
+      "modele": {
+        "rappel": 0.765,
+        "precision": 0.227
+      }
+    },
+    "regle_<=_5_velos": {
+      "alertes": 223431,
+      "regle": {
+        "rappel": 0.807,
+        "precision": 0.168
+      },
+      "modele": {
+        "rappel": 0.849,
+        "precision": 0.177
+      }
+    },
+    "regle_<=_6_velos": {
+      "alertes": 283793,
+      "regle": {
+        "rappel": 0.855,
+        "precision": 0.14
+      },
+      "modele": {
+        "rappel": 0.881,
+        "precision": 0.144
+      }
+    }
+  },
+  "par_seuil_de_risque": {
+    "0.2": {
+      "rappel": 0.584,
+      "precision": 0.304,
+      "alertes": 89374
+    },
+    "0.3": {
+      "rappel": 0.378,
+      "precision": 0.363,
+      "alertes": 48347
+    },
+    "0.5": {
+      "rappel": 0.053,
+      "precision": 0.456,
+      "alertes": 5400
+    },
+    "0.7": {
+      "rappel": 0.003,
+      "precision": 0.478,
+      "alertes": 291
+    }
+  },
+  "calibration": [
+    {
+      "annonce": 0.009229795075953007,
+      "reel": 0.011516402844689149,
+      "len": 958980
+    },
+    {
+      "annonce": 0.1445484459400177,
+      "reel": 0.12667022982362372,
+      "len": 65485
+    },
+    {
+      "annonce": 0.24986715614795685,
+      "reel": 0.2334803909620494,
+      "len": 41027
+    },
+    {
+      "annonce": 0.34356066584587097,
+      "reel": 0.33383166868121383,
+      "len": 31438
+    },
+    {
+      "annonce": 0.44173216819763184,
+      "reel": 0.40072986358502044,
+      "len": 11509
+    },
+    {
+      "annonce": 0.541566014289856,
+      "reel": 0.4576826196473552,
+      "len": 3970
+    },
+    {
+      "annonce": 0.6402067542076111,
+      "reel": 0.44512730465320455,
+      "len": 1139
+    },
+    {
+      "annonce": 0.7321881055831909,
+      "reel": 0.46619217081850534,
+      "len": 281
+    },
+    {
+      "annonce": 0.8115437626838684,
+      "reel": 0.8,
+      "len": 10
+    }
+  ]
+}

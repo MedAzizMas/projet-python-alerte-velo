@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, HttpUrl, PositiveInt
+from pydantic import BaseModel, Field, HttpUrl, PositiveInt
 
 
 class ApiConfig(BaseModel):
@@ -23,6 +23,11 @@ class CleaningConfig(BaseModel):
     capacity_tolerance: int = 2
 
 
+class AlertsConfig(BaseModel):
+    almost_empty_bikes: PositiveInt = 2
+    risk_threshold: float = Field(default=0.3, gt=0, lt=1)
+
+
 class WatchConfig(BaseModel):
     interval_s: PositiveInt = 300
 
@@ -31,6 +36,7 @@ class Settings(BaseModel):
     api: ApiConfig
     paths: PathsConfig = PathsConfig()
     cleaning: CleaningConfig = CleaningConfig()
+    alerts: AlertsConfig = AlertsConfig()
     watch: WatchConfig = WatchConfig()
 
 

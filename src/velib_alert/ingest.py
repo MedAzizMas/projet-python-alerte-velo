@@ -77,17 +77,26 @@ def clean_status(status: pl.DataFrame, snapshot_at: datetime, max_age_minutes: i
 
 
 def enrich(status: pl.DataFrame, info: pl.DataFrame, capacity_tolerance: int) -> pl.DataFrame:
-    """Jointure status + information, puis contrôle de cohérence avec la capacité."""
+    """Jointure status + information, puis contrôle de cohérence avec la capacité.
+
+    Les stations où vélos + places dépasse la capacité sont signalées mais conservées :
+    ce sont surtout des stations en débordement (vélos garés en plus des bornes), donc
+    pleines, et les supprimer ferait rater l'alerte « station devenue pleine ».
+    """
     info = info.unique(subset="station_id", keep="first")
     joined = status.join(info, on="station_id", how="inner")
     log.info("Jointure status/information : %d station(s) sans fiche descriptive", status.height - joined.height)
-    coherent = joined.filter(
+    over = joined.filter(
         pl.col("num_bikes_available") + pl.col("num_docks_available")
-        <= pl.col("capacity") + capacity_tolerance
+        > pl.col("capacity") + capacity_tolerance
     )
-    if coherent.height < joined.height:
-        log.warning("%d station(s) rejetée(s) : vélos + places > capacité", joined.height - coherent.height)
-    return coherent
+    if over.height:
+        examples = ", ".join(
+            f"{r['name']} ({r['num_bikes_available']} vélos + {r['num_docks_available']} places / {r['capacity']})"
+            for r in over.head(3).iter_rows(named=True)
+        )
+        log.warning("%d station(s) au-delà de leur capacité (conservées) : %s", over.height, examples)
+    return joined
 
 
 def build_snapshot(
